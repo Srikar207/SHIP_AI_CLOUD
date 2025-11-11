@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="Aggregation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="Measures"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ODM',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.ODM.v1" Alias="SAP__ODM"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="Validation"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="YY1_ESHIPJET_CARRIER_SERV_CDS" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="P_Scbo_UserType" sap:label="User" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="name"/>
+                </Key>
+                <Property Name="name" Type="Edm.String" Nullable="false" MaxLength="12" sap:display-format="UpperCase" sap:label="User" sap:quickinfo="User Name in User Master Record"/>
+                <Property Name="description" Type="Edm.String" MaxLength="80" sap:label="Description" sap:quickinfo="Description of the Technical User Account"/>
+            </EntityType>
+            <EntityType Name="YY1_CARRIER_TYPESType" sap:label="CARRIER_TYPES" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Code"/>
+                </Key>
+                <Property Name="Code" Type="Edm.String" Nullable="false" MaxLength="6" sap:text="Description" sap:label="Code"/>
+                <Property Name="Description" Type="Edm.String" MaxLength="60" sap:label="Description"/>
+            </EntityType>
+            <EntityType Name="YY1_ESHIPJET_CARRIERSType" sap:label="ESHIPJET_CARRIERS" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SAP_UUID"/>
+                </Key>
+                <Property Name="SAP_UUID" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:quickinfo="16 Byte UUID in 16 Bytes (Raw Format)"/>
+                <Property Name="CARRIER_CODE" Type="Edm.String" MaxLength="10" sap:label="Carrier Code" sap:quickinfo="CARRIER_CODE"/>
+                <Property Name="CarrierType" Type="Edm.String" MaxLength="6" sap:text="CarrierType_Text" sap:label="Carrier Type" sap:value-list="standard"/>
+                <Property Name="CarrierType_Text" Type="Edm.String" MaxLength="60" sap:label="Description" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SAP_Description" Type="Edm.String" MaxLength="80" sap:label="Carrier Description" sap:quickinfo="CARRIER_DESC"/>
+                <Property Name="SAP_CreatedDateTime" Type="Edm.DateTimeOffset" Precision="7" sap:label="Created On" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SAP_CreatedByUser" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:text="SAP_CreatedByUser_Text" sap:label="Created By" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SAP_CreatedByUser_Text" Type="Edm.String" MaxLength="80" sap:label="Description" sap:quickinfo="Description of the Technical User Account" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SAP_LastChangedDateTime" Type="Edm.DateTimeOffset" Precision="7" sap:label="Last Changed On" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SAP_LastChangedByUser" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:text="SAP_LastChangedByUser_Text" sap:label="Last Changed By" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SAP_LastChangedByUser_Text" Type="Edm.String" MaxLength="80" sap:label="Description" sap:quickinfo="Description of the Technical User Account" sap:creatable="false" sap:updatable="false"/>
+                <NavigationProperty Name="to_CarrierType" Relationship="YY1_ESHIPJET_CARRIER_SERV_CDS.assoc_125D587CCE28FF15524DFD18A9095BBE" FromRole="FromRole_assoc_125D587CCE28FF15524DFD18A9095BBE" ToRole="ToRole_assoc_125D587CCE28FF15524DFD18A9095BBE"/>
+            </EntityType>
+            <EntityType Name="YY1_ESHIPJET_CARRIER_SERVType" sap:label="ESHIPJET_CARRIER_SERV" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SAP_UUID"/>
+                </Key>
+                <Property Name="SAP_UUID" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:quickinfo="16 Byte UUID in 16 Bytes (Raw Format)"/>
+                <Property Name="CARRIER_CODE" Type="Edm.String" MaxLength="10" sap:text="CARRIER_CODE_Text" sap:label="CARRIER_CODE" sap:value-list="standard"/>
+                <Property Name="CARRIER_CODE_Text" Type="Edm.String" MaxLength="80" sap:label="Carrier Description" sap:quickinfo="CARRIER_DESC" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SERV_CODE" Type="Edm.String" MaxLength="2" sap:label="SERV_CODE"/>
+                <Property Name="SERV_DESC" Type="Edm.String" MaxLength="40" sap:label="SERV_DESC"/>
+                <Property Name="SAP_CreatedDateTime" Type="Edm.DateTimeOffset" Precision="7" sap:label="Created On" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SAP_CreatedByUser" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:text="SAP_CreatedByUser_Text" sap:label="Created By" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SAP_CreatedByUser_Text" Type="Edm.String" MaxLength="80" sap:label="Description" sap:quickinfo="Description of the Technical User Account" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SAP_LastChangedDateTime" Type="Edm.DateTimeOffset" Precision="7" sap:label="Last Changed On" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SAP_LastChangedByUser" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:text="SAP_LastChangedByUser_Text" sap:label="Last Changed By" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SAP_LastChangedByUser_Text" Type="Edm.String" MaxLength="80" sap:label="Description" sap:quickinfo="Description of the Technical User Account" sap:creatable="false" sap:updatable="false"/>
+                <NavigationProperty Name="to_CARRIER_CODE" Relationship="YY1_ESHIPJET_CARRIER_SERV_CDS.assoc_5AC07CAF95F8166541EA9C104D679D5F" FromRole="FromRole_assoc_5AC07CAF95F8166541EA9C104D679D5F" ToRole="ToRole_assoc_5AC07CAF95F8166541EA9C104D679D5F"/>
+                <NavigationProperty Name="to_SAPSysAdminDataChangeUser" Relationship="YY1_ESHIPJET_CARRIER_SERV_CDS.assoc_DB92B79B3B89C1B76FF9C1FB7DC84A29" FromRole="FromRole_assoc_DB92B79B3B89C1B76FF9C1FB7DC84A29" ToRole="ToRole_assoc_DB92B79B3B89C1B76FF9C1FB7DC84A29"/>
+                <NavigationProperty Name="to_SAPSysAdminDataCreateUser" Relationship="YY1_ESHIPJET_CARRIER_SERV_CDS.assoc_234ED6B22E05E7A9EFBDFC0A89855FF8" FromRole="FromRole_assoc_234ED6B22E05E7A9EFBDFC0A89855FF8" ToRole="ToRole_assoc_234ED6B22E05E7A9EFBDFC0A89855FF8"/>
+                <NavigationProperty Name="to__CARRIER_CODE" Relationship="YY1_ESHIPJET_CARRIER_SERV_CDS.assoc_E00816C38AE9E47EB8D00F2F67C2B900" FromRole="FromRole_assoc_E00816C38AE9E47EB8D00F2F67C2B900" ToRole="ToRole_assoc_E00816C38AE9E47EB8D00F2F67C2B900"/>
+            </EntityType>
+            <EntityType Name="YY1_VH_ESHIPJET_CARRIERSType" sap:label="ESHIPJET_CARRIERS" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="CARRIER_CODE"/>
+                </Key>
+                <Property Name="CARRIER_CODE" Type="Edm.String" Nullable="false" MaxLength="10" sap:text="SAP_Description" sap:label="Carrier Code" sap:quickinfo="CARRIER_CODE"/>
+                <Property Name="CarrierType" Type="Edm.String" MaxLength="6" sap:label="Carrier Type"/>
+                <Property Name="SAP_Description" Type="Edm.String" MaxLength="80" sap:label="Carrier Description" sap:quickinfo="CARRIER_DESC"/>
+                <Property Name="SAP_CreatedDateTime" Type="Edm.DateTimeOffset" Precision="7" sap:label="Created On" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SAP_CreatedByUser" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:label="Created By" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="sap_uuid" Type="Edm.Guid" sap:label="UUID" sap:quickinfo="16 Byte UUID in 16 Bytes (Raw Format)"/>
+            </EntityType>
+            <Association Name="assoc_125D587CCE28FF15524DFD18A9095BBE" sap:content-version="1">
+                <End Type="YY1_ESHIPJET_CARRIER_SERV_CDS.YY1_ESHIPJET_CARRIERSType" Multiplicity="1" Role="FromRole_assoc_125D587CCE28FF15524DFD18A9095BBE"/>
+                <End Type="YY1_ESHIPJET_CARRIER_SERV_CDS.YY1_CARRIER_TYPESType" Multiplicity="0..1" Role="ToRole_assoc_125D587CCE28FF15524DFD18A9095BBE"/>
+                <ReferentialConstraint>
+                    <Principal Role="ToRole_assoc_125D587CCE28FF15524DFD18A9095BBE">
+                        <PropertyRef Name="Code"/>
+                    </Principal>
+                    <Dependent Role="FromRole_assoc_125D587CCE28FF15524DFD18A9095BBE">
+                        <PropertyRef Name="CarrierType"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="assoc_5AC07CAF95F8166541EA9C104D679D5F" sap:content-version="1">
+                <End Type="YY1_ESHIPJET_CARRIER_SERV_CDS.YY1_ESHIPJET_CARRIER_SERVType" Multiplicity="1" Role="FromRole_assoc_5AC07CAF95F8166541EA9C104D679D5F"/>
+                <End Type="YY1_ESHIPJET_CARRIER_SERV_CDS.YY1_ESHIPJET_CARRIERSType" Multiplicity="0..1" Role="ToRole_assoc_5AC07CAF95F8166541EA9C104D679D5F"/>
+            </Association>
+            <Association Name="assoc_DB92B79B3B89C1B76FF9C1FB7DC84A29" sap:content-version="1">
+                <End Type="YY1_ESHIPJET_CARRIER_SERV_CDS.YY1_ESHIPJET_CARRIER_SERVType" Multiplicity="1" Role="FromRole_assoc_DB92B79B3B89C1B76FF9C1FB7DC84A29"/>
+                <End Type="YY1_ESHIPJET_CARRIER_SERV_CDS.P_Scbo_UserType" Multiplicity="0..1" Role="ToRole_assoc_DB92B79B3B89C1B76FF9C1FB7DC84A29"/>
+            </Association>
+            <Association Name="assoc_234ED6B22E05E7A9EFBDFC0A89855FF8" sap:content-version="1">
+                <End Type="YY1_ESHIPJET_CARRIER_SERV_CDS.YY1_ESHIPJET_CARRIER_SERVType" Multiplicity="1" Role="FromRole_assoc_234ED6B22E05E7A9EFBDFC0A89855FF8"/>
+                <End Type="YY1_ESHIPJET_CARRIER_SERV_CDS.P_Scbo_UserType" Multiplicity="0..1" Role="ToRole_assoc_234ED6B22E05E7A9EFBDFC0A89855FF8"/>
+            </Association>
+            <Association Name="assoc_E00816C38AE9E47EB8D00F2F67C2B900" sap:content-version="1">
+                <End Type="YY1_ESHIPJET_CARRIER_SERV_CDS.YY1_ESHIPJET_CARRIER_SERVType" Multiplicity="1" Role="FromRole_assoc_E00816C38AE9E47EB8D00F2F67C2B900"/>
+                <End Type="YY1_ESHIPJET_CARRIER_SERV_CDS.YY1_VH_ESHIPJET_CARRIERSType" Multiplicity="0..1" Role="ToRole_assoc_E00816C38AE9E47EB8D00F2F67C2B900"/>
+            </Association>
+            <EntityContainer Name="YY1_ESHIPJET_CARRIER_SERV_CDS_Entities" m:IsDefaultEntityContainer="true" sap:message-scope-supported="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="P_Scbo_User" EntityType="YY1_ESHIPJET_CARRIER_SERV_CDS.P_Scbo_UserType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="YY1_CARRIER_TYPES" EntityType="YY1_ESHIPJET_CARRIER_SERV_CDS.YY1_CARRIER_TYPESType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/>
+                <EntitySet Name="YY1_ESHIPJET_CARRIERS" EntityType="YY1_ESHIPJET_CARRIER_SERV_CDS.YY1_ESHIPJET_CARRIERSType" sap:searchable="true" sap:content-version="1"/>
+                <EntitySet Name="YY1_ESHIPJET_CARRIER_SERV" EntityType="YY1_ESHIPJET_CARRIER_SERV_CDS.YY1_ESHIPJET_CARRIER_SERVType" sap:searchable="true" sap:content-version="1"/>
+                <EntitySet Name="YY1_VH_ESHIPJET_CARRIERS" EntityType="YY1_ESHIPJET_CARRIER_SERV_CDS.YY1_VH_ESHIPJET_CARRIERSType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/>
+                <AssociationSet Name="assoc_DB92B79B3B89C1B76FF9C1FB7DC84A29" Association="YY1_ESHIPJET_CARRIER_SERV_CDS.assoc_DB92B79B3B89C1B76FF9C1FB7DC84A29" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="YY1_ESHIPJET_CARRIER_SERV" Role="FromRole_assoc_DB92B79B3B89C1B76FF9C1FB7DC84A29"/>
+                    <End EntitySet="P_Scbo_User" Role="ToRole_assoc_DB92B79B3B89C1B76FF9C1FB7DC84A29"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_E00816C38AE9E47EB8D00F2F67C2B900" Association="YY1_ESHIPJET_CARRIER_SERV_CDS.assoc_E00816C38AE9E47EB8D00F2F67C2B900" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="YY1_ESHIPJET_CARRIER_SERV" Role="FromRole_assoc_E00816C38AE9E47EB8D00F2F67C2B900"/>
+                    <End EntitySet="YY1_VH_ESHIPJET_CARRIERS" Role="ToRole_assoc_E00816C38AE9E47EB8D00F2F67C2B900"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_5AC07CAF95F8166541EA9C104D679D5F" Association="YY1_ESHIPJET_CARRIER_SERV_CDS.assoc_5AC07CAF95F8166541EA9C104D679D5F" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="YY1_ESHIPJET_CARRIER_SERV" Role="FromRole_assoc_5AC07CAF95F8166541EA9C104D679D5F"/>
+                    <End EntitySet="YY1_ESHIPJET_CARRIERS" Role="ToRole_assoc_5AC07CAF95F8166541EA9C104D679D5F"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_234ED6B22E05E7A9EFBDFC0A89855FF8" Association="YY1_ESHIPJET_CARRIER_SERV_CDS.assoc_234ED6B22E05E7A9EFBDFC0A89855FF8" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="YY1_ESHIPJET_CARRIER_SERV" Role="FromRole_assoc_234ED6B22E05E7A9EFBDFC0A89855FF8"/>
+                    <End EntitySet="P_Scbo_User" Role="ToRole_assoc_234ED6B22E05E7A9EFBDFC0A89855FF8"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_125D587CCE28FF15524DFD18A9095BBE" Association="YY1_ESHIPJET_CARRIER_SERV_CDS.assoc_125D587CCE28FF15524DFD18A9095BBE" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="YY1_ESHIPJET_CARRIERS" Role="FromRole_assoc_125D587CCE28FF15524DFD18A9095BBE"/>
+                    <End EntitySet="YY1_CARRIER_TYPES" Role="ToRole_assoc_125D587CCE28FF15524DFD18A9095BBE"/>
+                </AssociationSet>
+                <FunctionImport Name="YY1_ESHIPJET_CARRIERSSap_upsert" ReturnType="YY1_ESHIPJET_CARRIER_SERV_CDS.YY1_ESHIPJET_CARRIERSType" EntitySet="YY1_ESHIPJET_CARRIERS" m:HttpMethod="POST">
+                    <Parameter Name="CARRIER_CODE" Type="Edm.String" Mode="In" MaxLength="10" sap:label="Text of length 10"/>
+                    <Parameter Name="CarrierType" Type="Edm.String" Mode="In" MaxLength="6" sap:label="GENERATED: Value of code list YY1_CARRIER_TYPES"/>
+                    <Parameter Name="SAP_Description" Type="Edm.String" Mode="In" MaxLength="80" sap:label="Text of length 80"/>
+                </FunctionImport>
+                <FunctionImport Name="YY1_ESHIPJET_CARRIER_SERVSap_upsert" ReturnType="YY1_ESHIPJET_CARRIER_SERV_CDS.YY1_ESHIPJET_CARRIER_SERVType" EntitySet="YY1_ESHIPJET_CARRIER_SERV" m:HttpMethod="POST">
+                    <Parameter Name="CARRIER_CODE" Type="Edm.String" Mode="In" MaxLength="10" sap:label="Text of length 10"/>
+                    <Parameter Name="SERV_CODE" Type="Edm.String" Mode="In" MaxLength="2" sap:label="Text of length 2"/>
+                    <Parameter Name="SERV_DESC" Type="Edm.String" Mode="In" MaxLength="40" sap:label="Text of length 40"/>
+                </FunctionImport>
+            </EntityContainer>
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <Annotations Target="YY1_ESHIPJET_CARRIER_SERV_CDS.YY1_ESHIPJET_CARRIERSType/CarrierType" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="CARRIER_TYPES"/>
+                        <PropertyValue Property="CollectionPath" String="YY1_CARRIER_TYPES"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="CarrierType"/>
+                                    <PropertyValue Property="ValueListProperty" String="Code"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="Description"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="YY1_ESHIPJET_CARRIER_SERV_CDS.YY1_ESHIPJET_CARRIER_SERVType/CARRIER_CODE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="ESHIPJET_CARRIERS"/>
+                        <PropertyValue Property="CollectionPath" String="YY1_VH_ESHIPJET_CARRIERS"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="CARRIER_CODE"/>
+                                    <PropertyValue Property="ValueListProperty" String="CARRIER_CODE"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="CarrierType"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="SAP_Description"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="SAP_CreatedDateTime"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="SAP_CreatedByUser"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+            </Annotations>
+            <Annotations Target="YY1_ESHIPJET_CARRIER_SERV_CDS.YY1_ESHIPJET_CARRIER_SERV_CDS_Entities" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
+            </Annotations>
+            <Annotations Target="YY1_ESHIPJET_CARRIER_SERV_CDS.YY1_ESHIPJET_CARRIERSType/CARRIER_CODE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+            </Annotations>
+            <Annotations Target="YY1_ESHIPJET_CARRIER_SERV_CDS.YY1_ESHIPJET_CARRIER_SERVType/SERV_CODE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+            </Annotations>
+            <Annotations Target="YY1_ESHIPJET_CARRIER_SERV_CDS.YY1_VH_ESHIPJET_CARRIERSType/CARRIER_CODE" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+            </Annotations>
+            <Annotations Target="YY1_ESHIPJET_CARRIER_SERV_CDS.YY1_ESHIPJET_CARRIER_SERV_CDS_Entities/YY1_ESHIPJET_CARRIERS" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.NavigationRestrictions">
+                    <Record>
+                        <PropertyValue Property="RestrictedProperties">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_CarrierType"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="YY1_ESHIPJET_CARRIER_SERV_CDS.YY1_ESHIPJET_CARRIER_SERV_CDS_Entities/YY1_ESHIPJET_CARRIER_SERV" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.NavigationRestrictions">
+                    <Record>
+                        <PropertyValue Property="RestrictedProperties">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_CARRIER_CODE"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="true"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_SAPSysAdminDataChangeUser"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_SAPSysAdminDataCreateUser"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to__CARRIER_CODE"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="YY1_ESHIPJET_CARRIER_SERV_CDS.YY1_ESHIPJET_CARRIERSType" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.SemanticKey">
+                    <Collection>
+                        <PropertyPath>CARRIER_CODE</PropertyPath>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="YY1_ESHIPJET_CARRIER_SERV_CDS.YY1_ESHIPJET_CARRIER_SERVType" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.SemanticKey">
+                    <Collection>
+                        <PropertyPath>SERV_CODE</PropertyPath>
+                        <PropertyPath>CARRIER_CODE</PropertyPath>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="YY1_ESHIPJET_CARRIER_SERV_CDS.YY1_ESHIPJET_CARRIER_SERV_CDS_Entities" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <atom:link rel="self" href="/sap/opu/odata/sap/YY1_ESHIPJET_CARRIER_SERV_CDS/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="/sap/opu/odata/sap/YY1_ESHIPJET_CARRIER_SERV_CDS/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

@@ -1,0 +1,33 @@
+<core:FragmentDefinition	xmlns="sap.m"    xmlns:ui="sap.ui.table"  	xmlns:l="sap.ui.layout"	xmlns:f="sap.ui.layout.form"	xmlns:core="sap.ui.core">
+    <Popover	id="myPopoverRecentShipment"  contentWidth="35%" contentHeight="70%" placement="Bottom" class="whiteBackground">  
+		<customHeader>
+			<VBox id="_IDGenVBoxRecentShipment">
+				<Toolbar id="_IDGenHBoxRecentShipment" class="toolbarbottomborder">
+					<Title  class="sapUiTinyMarginBegin sapUiTinyMarginTop" id="_IDGenTitleRecentShipment" text="Recent Shipments"></Title>
+					<ToolbarSpacer id="_IDGenToolbarSpacer1RecentShipment" ></ToolbarSpacer>					
+					<Button id="_IDCloseIconPopoverRecentShipment" icon="sap-icon://decline" press="onRecentShipmentClosePress" class="Decline_Btn ship-now-decline_btn" ></Button>
+				</Toolbar>				
+			</VBox>
+		</customHeader>
+		<content>
+        <Table	id="rencentShipmentTblId" 
+			items="{ path: 'eshipjetModel>/RecentShipmentSet' }" >
+
+		<ColumnListItem  vAlign="Middle" press="onRecentShipmentsItemPress" type="Active" >
+			<cells>
+			  	<Text text="{eshipjetModel>VBELN_VL}" class="customObjectStatus" width="5rem" />
+				<Text text="{eshipjetModel>PLANT}"  width="3rem" class="firebrickColor" ></Text>
+				<Text text="KUMAR"  width="5rem" class="namecolorrc" ></Text>
+                <Text text="{ path: 'eshipjetModel>SAP_CreatedDateTime', formatter: '.formatter.customDateTimeFormatForRecentShipments' }"  width="auto" />
+			</cells>
+		</ColumnListItem>
+		<columns>
+			<Column width="8rem" ></Column>				
+			<Column width="5rem" ></Column>				
+			<Column width="10rem" ></Column>
+			<Column width="auto" ></Column>
+		</columns>
+        </Table>
+            </content>        
+	</Popover>   
+</core:FragmentDefinition>

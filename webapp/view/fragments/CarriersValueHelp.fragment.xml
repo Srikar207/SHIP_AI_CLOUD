@@ -1,0 +1,76 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:f="sap.f"
+	xmlns:fb="sap.ui.comp.filterbar"
+	xmlns:svm="sap.ui.comp.smartvariants"
+    xmlns:ui="sap.ui.table"
+	xmlns:u="sap.ui.unified"
+	xmlns:c="sap.ui.core" >
+    <Dialog
+        id="idCarriersValueHelp"
+        showHeader="false"
+        contentWidth="70%"
+        contentHeight="auto" >
+        <Toolbar >
+            <Title text="Select Carrier Account"></Title>
+            <ToolbarSpacer ></ToolbarSpacer>
+                <Button icon="sap-icon://decline" press="CarriersValueHelpClosePress" class="Decline_Btn ship-now-decline_btn btnInnerFocus" type="Transparent" ></Button>
+        </Toolbar>
+        <Toolbar height="3rem" >
+            <OverflowToolbar width="100%" >
+                <SearchField search="onCarrierValueHelpSearch" width="100%" class="sapUiTinyMarginBottom" ></SearchField>
+            </OverflowToolbar>
+        </Toolbar>
+        
+        <ScrollContainer
+            height="15rem"
+            width="auto"
+            vertical="true"
+            horizontal="false">
+            <Table inset="false"
+                class="carrierTableHeight"
+                items="{eshipjetModel>/carrierAccountsValueHelpTableItems}" >
+                <!-- <headerToolbar>
+                    <OverflowToolbar class="sapUiTinyMarginBottom" >
+                        <content>
+                            <SearchField search="onCarrierValueHelpSearch" ></SearchField>
+                        </content>
+                    </OverflowToolbar>
+                </headerToolbar> -->
+
+                <columns>
+                    <Column
+                        width="auto">
+                        <Text text="Carrier ID" />
+                    </Column>
+                    <Column
+                        width="auto">
+                        <Text text="Carrier Name" />
+                    </Column>
+                    <Column
+                        width="auto">
+                        <Text text="Carrier Type" />
+                    </Column>
+                    <Column
+                        width="auto">
+                        <Text text="Carrier Coverage" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem vAlign="Middle" type="Active" press="onCarrierTableItemPress" >
+                        <cells>
+                            <Text text="{eshipjetModel>CARRIER_CODE_CARRIER_CODE}" ></Text>
+                            <Text text="{eshipjetModel>CARRIER_CODE_CARRIER_CODE}" ></Text>
+                            <Text text="" ></Text>
+                            <Text text="{eshipjetModel>SERVICE_COVERAGE}" ></Text>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </ScrollContainer>
+    </Dialog>
+</core:FragmentDefinition>

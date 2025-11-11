@@ -1,0 +1,454 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_AGGREGATION',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Aggregation.V1" Alias="Aggregation"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ANALYTICS',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Analytics.v1" Alias="Analytics"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CAPABILITIES',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Capabilities.V1" Alias="Capabilities"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_CODELIST',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.CodeList.v1" Alias="SAP__CodeList"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMON',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Common.v1" Alias="Common"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_COMMUNICATION',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.Communication.v1" Alias="Communication"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_MEASURES',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Measures.V1" Alias="Measures"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_ODM',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.ODM.v1" Alias="SAP__ODM"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_PERSONALDATA',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.PersonalData.v1" Alias="PersonalData"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_UI',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="com.sap.vocabularies.UI.v1" Alias="UI"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="/sap/opu/odata/iwfnd/catalogservice;v=2/Vocabularies(TechnicalName='%2FIWBEP%2FVOC_VALIDATION',Version='0001',SAP__Origin='')/$value" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+        <edmx:Include Namespace="Org.OData.Validation.V1" Alias="Validation"/>
+    </edmx:Reference>
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="YY1_ESHIPJET_MANIFEST_CDS" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="I_CurrencyType" sap:label="Currency" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Currency"/>
+                </Key>
+                <Property Name="Currency" Type="Edm.String" Nullable="false" MaxLength="5" sap:display-format="UpperCase" sap:text="Currency_Text" sap:label="Currency" sap:quickinfo="Currency Key" sap:semantics="currency-code"/>
+                <Property Name="Currency_Text" Type="Edm.String" MaxLength="40" sap:label="Description" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="Decimals" Type="Edm.Byte" sap:label="Decimal Places" sap:quickinfo="Number of decimal places"/>
+                <Property Name="CurrencyISOCode" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="ISO Code" sap:quickinfo="ISO Currency Code"/>
+                <Property Name="AlternativeCurrencyKey" Type="Edm.String" MaxLength="3" sap:display-format="UpperCase" sap:label="Alternative Key"/>
+                <Property Name="IsPrimaryCurrencyForISOCrcy" Type="Edm.Boolean" sap:label="Primary" sap:quickinfo="Primary SAP Currency Code for ISO Code"/>
+            </EntityType>
+            <EntityType Name="I_CurrencyTextType" sap:label="Currency Text" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Language"/>
+                    <PropertyRef Name="Currency"/>
+                </Key>
+                <Property Name="Language" Type="Edm.String" Nullable="false" MaxLength="2" sap:text="to_Language/Language_Text" sap:label="Language Key" sap:value-list="standard"/>
+                <Property Name="Currency" Type="Edm.String" Nullable="false" MaxLength="5" sap:display-format="UpperCase" sap:text="to_Currency/Currency_Text" sap:label="Currency" sap:quickinfo="Currency Key" sap:value-list="standard" sap:semantics="currency-code"/>
+                <Property Name="CurrencyName" Type="Edm.String" MaxLength="40" sap:label="Description"/>
+                <Property Name="CurrencyShortName" Type="Edm.String" MaxLength="15" sap:label="Short Text"/>
+                <NavigationProperty Name="to_Currency" Relationship="YY1_ESHIPJET_MANIFEST_CDS.assoc_953AD32A42F8CC110D2FDAB7C5274BF1" FromRole="FromRole_assoc_953AD32A42F8CC110D2FDAB7C5274BF1" ToRole="ToRole_assoc_953AD32A42F8CC110D2FDAB7C5274BF1"/>
+                <NavigationProperty Name="to_Language" Relationship="YY1_ESHIPJET_MANIFEST_CDS.assoc_2FB7ED57453D0981D884820F302AC05F" FromRole="FromRole_assoc_2FB7ED57453D0981D884820F302AC05F" ToRole="ToRole_assoc_2FB7ED57453D0981D884820F302AC05F"/>
+            </EntityType>
+            <EntityType Name="I_LanguageType" sap:label="Language" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Language"/>
+                </Key>
+                <Property Name="Language" Type="Edm.String" Nullable="false" MaxLength="2" sap:text="Language_Text" sap:label="Language Key"/>
+                <Property Name="Language_Text" Type="Edm.String" MaxLength="16" sap:label="Name" sap:quickinfo="Name of Language" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="LanguageISOCode" Type="Edm.String" MaxLength="2" sap:display-format="UpperCase" sap:label="Language Code" sap:quickinfo="2-Character SAP Language Code"/>
+            </EntityType>
+            <EntityType Name="P_Scbo_UserType" sap:label="User" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="name"/>
+                </Key>
+                <Property Name="name" Type="Edm.String" Nullable="false" MaxLength="12" sap:display-format="UpperCase" sap:label="User" sap:quickinfo="User Name in User Master Record"/>
+                <Property Name="description" Type="Edm.String" MaxLength="80" sap:label="Description" sap:quickinfo="Description of the Technical User Account"/>
+            </EntityType>
+            <EntityType Name="YY1_ESHIPJET_MANIFESTType" sap:label="ESHIPJET MANIFEST" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="SAP_UUID"/>
+                </Key>
+                <Property Name="SAP_UUID" Type="Edm.Guid" Nullable="false" sap:label="UUID" sap:quickinfo="16 Byte UUID in 16 Bytes (Raw Format)"/>
+                <Property Name="VBELN_VL" Type="Edm.String" MaxLength="10" sap:label="VBELN" sap:quickinfo="Delivery"/>
+                <Property Name="POSNR_VL" Type="Edm.String" MaxLength="6" sap:display-format="NonNegative" sap:label="POSNR" sap:quickinfo="Delivery Item"/>
+                <Property Name="PLANT" Type="Edm.String" MaxLength="4" sap:label="PLANT" sap:quickinfo="Shipping Point / Receiving Point"/>
+                <Property Name="DATE_ADDED" Type="Edm.DateTime" Precision="0" sap:display-format="Date" sap:label="DATE_ADDED" sap:quickinfo="Ship Date"/>
+                <Property Name="TIME_ADDED" Type="Edm.Time" Precision="0" sap:label="TIME_ADDED" sap:quickinfo="Entry time"/>
+                <Property Name="TOTAL_PKG" Type="Edm.String" MaxLength="5" sap:display-format="NonNegative" sap:label="TOTAL_PKG" sap:quickinfo="Total Packages"/>
+                <Property Name="HANDLING_UNIT" Type="Edm.String" MaxLength="20" sap:label="HANDLING_UNIT" sap:quickinfo="External Handling Unit Identification"/>
+                <Property Name="SALES_ORDER" Type="Edm.String" MaxLength="10" sap:label="SALES_ORDER" sap:quickinfo="Sales and Distribution Document Number"/>
+                <Property Name="PURCHASE_ORDER" Type="Edm.String" MaxLength="35" sap:label="PURCHASE_ORDER" sap:quickinfo="Customer Reference"/>
+                <Property Name="TRACKING_NUMBER" Type="Edm.String" MaxLength="35" sap:label="TRACKING_NUMBER" sap:quickinfo="Tracking Number"/>
+                <Property Name="MASTER_TRACKING" Type="Edm.String" MaxLength="35" sap:label="MASTER_TRACKING" sap:quickinfo="Master Tracking"/>
+                <Property Name="CARRIER_TYPE" Type="Edm.String" MaxLength="10" sap:label="CARRIER_TYPE" sap:quickinfo="Carrier Type"/>
+                <Property Name="CARRIER_DESC" Type="Edm.String" MaxLength="50" sap:label="CARRIER_DESC" sap:quickinfo="Description"/>
+                <Property Name="PAYMENT_CODE" Type="Edm.String" MaxLength="20" sap:label="PAYMENT_CODE" sap:quickinfo="Payment Code"/>
+                <Property Name="SHIPPER_ACCT" Type="Edm.String" MaxLength="20" sap:label="SHIPPER_ACCT" sap:quickinfo="Shipper AccountNo"/>
+                <Property Name="ACCOUNT_NUMBER" Type="Edm.String" MaxLength="15" sap:label="ACCOUNT_NUMBER" sap:quickinfo="Third Party AccountNo"/>
+                <Property Name="DIMENSIONS" Type="Edm.String" MaxLength="30" sap:label="DIMENSIONS" sap:quickinfo="Dimensions"/>
+                <Property Name="FREIGHT_AMT_V" Type="Edm.Decimal" Precision="16" Scale="3" sap:unit="FREIGHT_AMT_C" sap:label="FREIGHT_AMT" sap:quickinfo="Published Freight"/>
+                <Property Name="FREIGHT_AMT_C" Type="Edm.String" MaxLength="5" sap:text="FREIGHT_AMT_C_Text" sap:label="FREIGHT_AMT" sap:value-list="standard" sap:semantics="currency-code"/>
+                <Property Name="FREIGHT_AMT_C_Text" Type="Edm.String" MaxLength="40" sap:label="Description" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="DISCOUNT_AMT_V" Type="Edm.Decimal" Precision="16" Scale="3" sap:unit="DISCOUNT_AMT_C" sap:label="DISCOUNT_AMT" sap:quickinfo="Discounted Freight"/>
+                <Property Name="DISCOUNT_AMT_C" Type="Edm.String" MaxLength="5" sap:text="DISCOUNT_AMT_C_Text" sap:label="DISCOUNT_AMT" sap:value-list="standard" sap:semantics="currency-code"/>
+                <Property Name="DISCOUNT_AMT_C_Text" Type="Edm.String" MaxLength="40" sap:label="Description" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="CANC_TSTAMP" Type="Edm.DateTimeOffset" Precision="7" sap:label="CANC_TSTAMP"/>
+                <Property Name="SAP_CreatedDateTime" Type="Edm.DateTimeOffset" Precision="7" sap:label="Created On" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SAP_CreatedByUser" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:text="SAP_CreatedByUser_Text" sap:label="Created By" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SAP_CreatedByUser_Text" Type="Edm.String" MaxLength="80" sap:label="Description" sap:quickinfo="Description of the Technical User Account" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SAP_LastChangedDateTime" Type="Edm.DateTimeOffset" Precision="7" sap:label="Last Changed On" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SAP_LastChangedByUser" Type="Edm.String" MaxLength="12" sap:display-format="UpperCase" sap:text="SAP_LastChangedByUser_Text" sap:label="Last Changed By" sap:creatable="false" sap:updatable="false"/>
+                <Property Name="SAP_LastChangedByUser_Text" Type="Edm.String" MaxLength="80" sap:label="Description" sap:quickinfo="Description of the Technical User Account" sap:creatable="false" sap:updatable="false"/>
+                <NavigationProperty Name="to_DISCOUNT_AMT" Relationship="YY1_ESHIPJET_MANIFEST_CDS.assoc_506B4856D1D8D82C10DF2D05CAB6FBCB" FromRole="FromRole_assoc_506B4856D1D8D82C10DF2D05CAB6FBCB" ToRole="ToRole_assoc_506B4856D1D8D82C10DF2D05CAB6FBCB"/>
+                <NavigationProperty Name="to_FREIGHT_AMT" Relationship="YY1_ESHIPJET_MANIFEST_CDS.assoc_6EEA04110CDF7E644AA95AF8ACD10444" FromRole="FromRole_assoc_6EEA04110CDF7E644AA95AF8ACD10444" ToRole="ToRole_assoc_6EEA04110CDF7E644AA95AF8ACD10444"/>
+                <NavigationProperty Name="to_SAPSysAdminDataChangeUser" Relationship="YY1_ESHIPJET_MANIFEST_CDS.assoc_8123057814C8D2968D7C0E309B6852A4" FromRole="FromRole_assoc_8123057814C8D2968D7C0E309B6852A4" ToRole="ToRole_assoc_8123057814C8D2968D7C0E309B6852A4"/>
+                <NavigationProperty Name="to_SAPSysAdminDataCreateUser" Relationship="YY1_ESHIPJET_MANIFEST_CDS.assoc_1E35AA37F64E9C8CB09117B5D1B44F71" FromRole="FromRole_assoc_1E35AA37F64E9C8CB09117B5D1B44F71" ToRole="ToRole_assoc_1E35AA37F64E9C8CB09117B5D1B44F71"/>
+                <NavigationProperty Name="to__DISCOUNT_AMT" Relationship="YY1_ESHIPJET_MANIFEST_CDS.assoc_15311BFB3DB0B96A0329B9BB7BC91D44" FromRole="FromRole_assoc_15311BFB3DB0B96A0329B9BB7BC91D44" ToRole="ToRole_assoc_15311BFB3DB0B96A0329B9BB7BC91D44"/>
+                <NavigationProperty Name="to__FREIGHT_AMT" Relationship="YY1_ESHIPJET_MANIFEST_CDS.assoc_1D68F85BCF5309E6104CFE8D07D546CE" FromRole="FromRole_assoc_1D68F85BCF5309E6104CFE8D07D546CE" ToRole="ToRole_assoc_1D68F85BCF5309E6104CFE8D07D546CE"/>
+            </EntityType>
+            <Association Name="assoc_2FB7ED57453D0981D884820F302AC05F" sap:content-version="1">
+                <End Type="YY1_ESHIPJET_MANIFEST_CDS.I_CurrencyTextType" Multiplicity="1" Role="FromRole_assoc_2FB7ED57453D0981D884820F302AC05F"/>
+                <End Type="YY1_ESHIPJET_MANIFEST_CDS.I_LanguageType" Multiplicity="0..1" Role="ToRole_assoc_2FB7ED57453D0981D884820F302AC05F"/>
+                <ReferentialConstraint>
+                    <Principal Role="ToRole_assoc_2FB7ED57453D0981D884820F302AC05F">
+                        <PropertyRef Name="Language"/>
+                    </Principal>
+                    <Dependent Role="FromRole_assoc_2FB7ED57453D0981D884820F302AC05F">
+                        <PropertyRef Name="Language"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="assoc_953AD32A42F8CC110D2FDAB7C5274BF1" sap:content-version="1">
+                <End Type="YY1_ESHIPJET_MANIFEST_CDS.I_CurrencyTextType" Multiplicity="1" Role="FromRole_assoc_953AD32A42F8CC110D2FDAB7C5274BF1"/>
+                <End Type="YY1_ESHIPJET_MANIFEST_CDS.I_CurrencyType" Multiplicity="1" Role="ToRole_assoc_953AD32A42F8CC110D2FDAB7C5274BF1"/>
+                <ReferentialConstraint>
+                    <Principal Role="ToRole_assoc_953AD32A42F8CC110D2FDAB7C5274BF1">
+                        <PropertyRef Name="Currency"/>
+                    </Principal>
+                    <Dependent Role="FromRole_assoc_953AD32A42F8CC110D2FDAB7C5274BF1">
+                        <PropertyRef Name="Currency"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="assoc_506B4856D1D8D82C10DF2D05CAB6FBCB" sap:content-version="1">
+                <End Type="YY1_ESHIPJET_MANIFEST_CDS.YY1_ESHIPJET_MANIFESTType" Multiplicity="1" Role="FromRole_assoc_506B4856D1D8D82C10DF2D05CAB6FBCB"/>
+                <End Type="YY1_ESHIPJET_MANIFEST_CDS.I_CurrencyType" Multiplicity="0..1" Role="ToRole_assoc_506B4856D1D8D82C10DF2D05CAB6FBCB"/>
+                <ReferentialConstraint>
+                    <Principal Role="ToRole_assoc_506B4856D1D8D82C10DF2D05CAB6FBCB">
+                        <PropertyRef Name="Currency"/>
+                    </Principal>
+                    <Dependent Role="FromRole_assoc_506B4856D1D8D82C10DF2D05CAB6FBCB">
+                        <PropertyRef Name="DISCOUNT_AMT_C"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="assoc_6EEA04110CDF7E644AA95AF8ACD10444" sap:content-version="1">
+                <End Type="YY1_ESHIPJET_MANIFEST_CDS.YY1_ESHIPJET_MANIFESTType" Multiplicity="1" Role="FromRole_assoc_6EEA04110CDF7E644AA95AF8ACD10444"/>
+                <End Type="YY1_ESHIPJET_MANIFEST_CDS.I_CurrencyType" Multiplicity="0..1" Role="ToRole_assoc_6EEA04110CDF7E644AA95AF8ACD10444"/>
+                <ReferentialConstraint>
+                    <Principal Role="ToRole_assoc_6EEA04110CDF7E644AA95AF8ACD10444">
+                        <PropertyRef Name="Currency"/>
+                    </Principal>
+                    <Dependent Role="FromRole_assoc_6EEA04110CDF7E644AA95AF8ACD10444">
+                        <PropertyRef Name="FREIGHT_AMT_C"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="assoc_8123057814C8D2968D7C0E309B6852A4" sap:content-version="1">
+                <End Type="YY1_ESHIPJET_MANIFEST_CDS.YY1_ESHIPJET_MANIFESTType" Multiplicity="1" Role="FromRole_assoc_8123057814C8D2968D7C0E309B6852A4"/>
+                <End Type="YY1_ESHIPJET_MANIFEST_CDS.P_Scbo_UserType" Multiplicity="0..1" Role="ToRole_assoc_8123057814C8D2968D7C0E309B6852A4"/>
+            </Association>
+            <Association Name="assoc_1E35AA37F64E9C8CB09117B5D1B44F71" sap:content-version="1">
+                <End Type="YY1_ESHIPJET_MANIFEST_CDS.YY1_ESHIPJET_MANIFESTType" Multiplicity="1" Role="FromRole_assoc_1E35AA37F64E9C8CB09117B5D1B44F71"/>
+                <End Type="YY1_ESHIPJET_MANIFEST_CDS.P_Scbo_UserType" Multiplicity="0..1" Role="ToRole_assoc_1E35AA37F64E9C8CB09117B5D1B44F71"/>
+            </Association>
+            <Association Name="assoc_15311BFB3DB0B96A0329B9BB7BC91D44" sap:content-version="1">
+                <End Type="YY1_ESHIPJET_MANIFEST_CDS.YY1_ESHIPJET_MANIFESTType" Multiplicity="1" Role="FromRole_assoc_15311BFB3DB0B96A0329B9BB7BC91D44"/>
+                <End Type="YY1_ESHIPJET_MANIFEST_CDS.I_CurrencyTextType" Multiplicity="*" Role="ToRole_assoc_15311BFB3DB0B96A0329B9BB7BC91D44"/>
+            </Association>
+            <Association Name="assoc_1D68F85BCF5309E6104CFE8D07D546CE" sap:content-version="1">
+                <End Type="YY1_ESHIPJET_MANIFEST_CDS.YY1_ESHIPJET_MANIFESTType" Multiplicity="1" Role="FromRole_assoc_1D68F85BCF5309E6104CFE8D07D546CE"/>
+                <End Type="YY1_ESHIPJET_MANIFEST_CDS.I_CurrencyTextType" Multiplicity="*" Role="ToRole_assoc_1D68F85BCF5309E6104CFE8D07D546CE"/>
+            </Association>
+            <EntityContainer Name="YY1_ESHIPJET_MANIFEST_CDS_Entities" m:IsDefaultEntityContainer="true" sap:message-scope-supported="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="I_Currency" EntityType="YY1_ESHIPJET_MANIFEST_CDS.I_CurrencyType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/>
+                <EntitySet Name="I_CurrencyText" EntityType="YY1_ESHIPJET_MANIFEST_CDS.I_CurrencyTextType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/>
+                <EntitySet Name="I_Language" EntityType="YY1_ESHIPJET_MANIFEST_CDS.I_LanguageType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:searchable="true" sap:content-version="1"/>
+                <EntitySet Name="P_Scbo_User" EntityType="YY1_ESHIPJET_MANIFEST_CDS.P_Scbo_UserType" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:addressable="false" sap:content-version="1"/>
+                <EntitySet Name="YY1_ESHIPJET_MANIFEST" EntityType="YY1_ESHIPJET_MANIFEST_CDS.YY1_ESHIPJET_MANIFESTType" sap:searchable="true" sap:content-version="1"/>
+                <AssociationSet Name="assoc_1D68F85BCF5309E6104CFE8D07D546CE" Association="YY1_ESHIPJET_MANIFEST_CDS.assoc_1D68F85BCF5309E6104CFE8D07D546CE" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="YY1_ESHIPJET_MANIFEST" Role="FromRole_assoc_1D68F85BCF5309E6104CFE8D07D546CE"/>
+                    <End EntitySet="I_CurrencyText" Role="ToRole_assoc_1D68F85BCF5309E6104CFE8D07D546CE"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_6EEA04110CDF7E644AA95AF8ACD10444" Association="YY1_ESHIPJET_MANIFEST_CDS.assoc_6EEA04110CDF7E644AA95AF8ACD10444" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="YY1_ESHIPJET_MANIFEST" Role="FromRole_assoc_6EEA04110CDF7E644AA95AF8ACD10444"/>
+                    <End EntitySet="I_Currency" Role="ToRole_assoc_6EEA04110CDF7E644AA95AF8ACD10444"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_2FB7ED57453D0981D884820F302AC05F" Association="YY1_ESHIPJET_MANIFEST_CDS.assoc_2FB7ED57453D0981D884820F302AC05F" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="I_CurrencyText" Role="FromRole_assoc_2FB7ED57453D0981D884820F302AC05F"/>
+                    <End EntitySet="I_Language" Role="ToRole_assoc_2FB7ED57453D0981D884820F302AC05F"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_15311BFB3DB0B96A0329B9BB7BC91D44" Association="YY1_ESHIPJET_MANIFEST_CDS.assoc_15311BFB3DB0B96A0329B9BB7BC91D44" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="YY1_ESHIPJET_MANIFEST" Role="FromRole_assoc_15311BFB3DB0B96A0329B9BB7BC91D44"/>
+                    <End EntitySet="I_CurrencyText" Role="ToRole_assoc_15311BFB3DB0B96A0329B9BB7BC91D44"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_8123057814C8D2968D7C0E309B6852A4" Association="YY1_ESHIPJET_MANIFEST_CDS.assoc_8123057814C8D2968D7C0E309B6852A4" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="YY1_ESHIPJET_MANIFEST" Role="FromRole_assoc_8123057814C8D2968D7C0E309B6852A4"/>
+                    <End EntitySet="P_Scbo_User" Role="ToRole_assoc_8123057814C8D2968D7C0E309B6852A4"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_953AD32A42F8CC110D2FDAB7C5274BF1" Association="YY1_ESHIPJET_MANIFEST_CDS.assoc_953AD32A42F8CC110D2FDAB7C5274BF1" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="I_CurrencyText" Role="FromRole_assoc_953AD32A42F8CC110D2FDAB7C5274BF1"/>
+                    <End EntitySet="I_Currency" Role="ToRole_assoc_953AD32A42F8CC110D2FDAB7C5274BF1"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_506B4856D1D8D82C10DF2D05CAB6FBCB" Association="YY1_ESHIPJET_MANIFEST_CDS.assoc_506B4856D1D8D82C10DF2D05CAB6FBCB" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="YY1_ESHIPJET_MANIFEST" Role="FromRole_assoc_506B4856D1D8D82C10DF2D05CAB6FBCB"/>
+                    <End EntitySet="I_Currency" Role="ToRole_assoc_506B4856D1D8D82C10DF2D05CAB6FBCB"/>
+                </AssociationSet>
+                <AssociationSet Name="assoc_1E35AA37F64E9C8CB09117B5D1B44F71" Association="YY1_ESHIPJET_MANIFEST_CDS.assoc_1E35AA37F64E9C8CB09117B5D1B44F71" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="YY1_ESHIPJET_MANIFEST" Role="FromRole_assoc_1E35AA37F64E9C8CB09117B5D1B44F71"/>
+                    <End EntitySet="P_Scbo_User" Role="ToRole_assoc_1E35AA37F64E9C8CB09117B5D1B44F71"/>
+                </AssociationSet>
+                <FunctionImport Name="YY1_ESHIPJET_MANIFESTSap_upsert" ReturnType="YY1_ESHIPJET_MANIFEST_CDS.YY1_ESHIPJET_MANIFESTType" EntitySet="YY1_ESHIPJET_MANIFEST" m:HttpMethod="POST">
+                    <Parameter Name="VBELN_VL" Type="Edm.String" Mode="In" MaxLength="10" sap:label="Text of length 10"/>
+                    <Parameter Name="POSNR_VL" Type="Edm.String" Mode="In" MaxLength="6" sap:label="Numeric length 6"/>
+                    <Parameter Name="PLANT" Type="Edm.String" Mode="In" MaxLength="4" sap:label="Text of length 4"/>
+                    <Parameter Name="DATE_ADDED" Type="Edm.DateTime" Mode="In" Precision="0" sap:label="DATE_ADDED" sap:display-format="Date"/>
+                    <Parameter Name="TIME_ADDED" Type="Edm.Time" Mode="In" Precision="0" sap:label="Field of type TIMS"/>
+                    <Parameter Name="TOTAL_PKG" Type="Edm.String" Mode="In" MaxLength="5" sap:label="Numeric length 5"/>
+                    <Parameter Name="HANDLING_UNIT" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="SALES_ORDER" Type="Edm.String" Mode="In" MaxLength="10" sap:label="Text of length 10"/>
+                    <Parameter Name="PURCHASE_ORDER" Type="Edm.String" Mode="In" MaxLength="35" sap:label="Text of length 35"/>
+                    <Parameter Name="TRACKING_NUMBER" Type="Edm.String" Mode="In" MaxLength="35" sap:label="Text of length 35"/>
+                    <Parameter Name="MASTER_TRACKING" Type="Edm.String" Mode="In" MaxLength="35" sap:label="Text of length 35"/>
+                    <Parameter Name="CARRIER_TYPE" Type="Edm.String" Mode="In" MaxLength="10" sap:label="Text of length 10"/>
+                    <Parameter Name="CARRIER_DESC" Type="Edm.String" Mode="In" MaxLength="50" sap:label="Text of length 50"/>
+                    <Parameter Name="PAYMENT_CODE" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="SHIPPER_ACCT" Type="Edm.String" Mode="In" MaxLength="20" sap:label="Text of length 20"/>
+                    <Parameter Name="ACCOUNT_NUMBER" Type="Edm.String" Mode="In" MaxLength="15" sap:label="Text of length 15"/>
+                    <Parameter Name="DIMENSIONS" Type="Edm.String" Mode="In" MaxLength="30" sap:label="Text of length 30"/>
+                    <Parameter Name="FREIGHT_AMT_V" Type="Edm.Decimal" Mode="In" Precision="16" Scale="3" sap:label="FREIGHT_AMT"/>
+                    <Parameter Name="FREIGHT_AMT_C" Type="Edm.String" Mode="In" MaxLength="5" sap:label="FREIGHT_AMT"/>
+                    <Parameter Name="DISCOUNT_AMT_V" Type="Edm.Decimal" Mode="In" Precision="16" Scale="3" sap:label="DISCOUNT_AMT"/>
+                    <Parameter Name="DISCOUNT_AMT_C" Type="Edm.String" Mode="In" MaxLength="5" sap:label="DISCOUNT_AMT"/>
+                    <Parameter Name="CANC_TSTAMP" Type="Edm.DateTimeOffset" Mode="In" Precision="7" sap:label="Time Stamp Long Form"/>
+                </FunctionImport>
+            </EntityContainer>
+            <Annotation Term="Core.SchemaVersion" String="1.0.0" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <Annotations Target="YY1_ESHIPJET_MANIFEST_CDS.I_CurrencyTextType/Language" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Language"/>
+                        <PropertyValue Property="CollectionPath" String="I_Language"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="Language"/>
+                                    <PropertyValue Property="ValueListProperty" String="Language"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="Language_Text"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="YY1_ESHIPJET_MANIFEST_CDS.I_CurrencyTextType/Currency" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Currency"/>
+                        <PropertyValue Property="CollectionPath" String="I_Currency"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="Currency"/>
+                                    <PropertyValue Property="ValueListProperty" String="Currency"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="Currency_Text"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="YY1_ESHIPJET_MANIFEST_CDS.YY1_ESHIPJET_MANIFESTType/FREIGHT_AMT_C" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Currency"/>
+                        <PropertyValue Property="CollectionPath" String="I_Currency"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="FREIGHT_AMT_C"/>
+                                    <PropertyValue Property="ValueListProperty" String="Currency"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="Currency_Text"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="YY1_ESHIPJET_MANIFEST_CDS.YY1_ESHIPJET_MANIFESTType/DISCOUNT_AMT_C" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ValueList">
+                    <Record>
+                        <PropertyValue Property="Label" String="Currency"/>
+                        <PropertyValue Property="CollectionPath" String="I_Currency"/>
+                        <PropertyValue Property="SearchSupported" Bool="true"/>
+                        <PropertyValue Property="Parameters">
+                            <Collection>
+                                <Record Type="Common.ValueListParameterInOut">
+                                    <PropertyValue Property="LocalDataProperty" PropertyPath="DISCOUNT_AMT_C"/>
+                                    <PropertyValue Property="ValueListProperty" String="Currency"/>
+                                </Record>
+                                <Record Type="Common.ValueListParameterDisplayOnly">
+                                    <PropertyValue Property="ValueListProperty" String="Currency_Text"/>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="YY1_ESHIPJET_MANIFEST_CDS.YY1_ESHIPJET_MANIFEST_CDS_Entities" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.ApplyMultiUnitBehaviorForSortingAndFiltering" Bool="true"/>
+            </Annotations>
+            <Annotations Target="YY1_ESHIPJET_MANIFEST_CDS.YY1_ESHIPJET_MANIFESTType/DATE_ADDED" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+            </Annotations>
+            <Annotations Target="YY1_ESHIPJET_MANIFEST_CDS.YY1_ESHIPJET_MANIFESTType/PLANT" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+            </Annotations>
+            <Annotations Target="YY1_ESHIPJET_MANIFEST_CDS.YY1_ESHIPJET_MANIFESTType/POSNR_VL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+            </Annotations>
+            <Annotations Target="YY1_ESHIPJET_MANIFEST_CDS.YY1_ESHIPJET_MANIFESTType/TIME_ADDED" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+            </Annotations>
+            <Annotations Target="YY1_ESHIPJET_MANIFEST_CDS.YY1_ESHIPJET_MANIFESTType/VBELN_VL" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.FieldControl" EnumMember="Common.FieldControlType/Mandatory"/>
+            </Annotations>
+            <Annotations Target="YY1_ESHIPJET_MANIFEST_CDS.YY1_ESHIPJET_MANIFEST_CDS_Entities/I_CurrencyText" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.NavigationRestrictions">
+                    <Record>
+                        <PropertyValue Property="RestrictedProperties">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_Currency"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_Language"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="YY1_ESHIPJET_MANIFEST_CDS.YY1_ESHIPJET_MANIFEST_CDS_Entities/YY1_ESHIPJET_MANIFEST" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Capabilities.NavigationRestrictions">
+                    <Record>
+                        <PropertyValue Property="RestrictedProperties">
+                            <Collection>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_DISCOUNT_AMT"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_FREIGHT_AMT"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_SAPSysAdminDataChangeUser"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to_SAPSysAdminDataCreateUser"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to__DISCOUNT_AMT"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                                <Record>
+                                    <PropertyValue Property="NavigationProperty" NavigationPropertyPath="to__FREIGHT_AMT"/>
+                                    <PropertyValue Property="InsertRestrictions">
+                                        <Record>
+                                            <PropertyValue Property="Insertable" Bool="false"/>
+                                        </Record>
+                                    </PropertyValue>
+                                </Record>
+                            </Collection>
+                        </PropertyValue>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="YY1_ESHIPJET_MANIFEST_CDS.I_CurrencyType" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.SAPObjectNodeType">
+                    <Record>
+                        <PropertyValue Property="Name" String="Currency"/>
+                    </Record>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="YY1_ESHIPJET_MANIFEST_CDS.YY1_ESHIPJET_MANIFESTType" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.SemanticKey">
+                    <Collection>
+                        <PropertyPath>TIME_ADDED</PropertyPath>
+                        <PropertyPath>DATE_ADDED</PropertyPath>
+                        <PropertyPath>PLANT</PropertyPath>
+                        <PropertyPath>POSNR_VL</PropertyPath>
+                        <PropertyPath>VBELN_VL</PropertyPath>
+                    </Collection>
+                </Annotation>
+            </Annotations>
+            <Annotations Target="YY1_ESHIPJET_MANIFEST_CDS.I_CurrencyType/Currency" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+                <Annotation Term="Common.UnitSpecificScale" Path="Decimals"/>
+            </Annotations>
+            <Annotations Target="YY1_ESHIPJET_MANIFEST_CDS.YY1_ESHIPJET_MANIFEST_CDS_Entities" xmlns="http://docs.oasis-open.org/odata/ns/edm"/>
+            <atom:link rel="self" href="/sap/opu/odata/sap/YY1_ESHIPJET_MANIFEST_CDS/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="/sap/opu/odata/sap/YY1_ESHIPJET_MANIFEST_CDS/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

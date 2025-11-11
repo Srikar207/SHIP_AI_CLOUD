@@ -1,0 +1,200 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "com.zeshipjet.zeshipjet",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "eShipJet",
+    "description": "An SAP eShipJet Fiori application.",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.18.7",
+      "toolsId": "6a9523f4-0de5-49b3-9e2e-08d74993e7a5"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/API_OUTBOUND_DELIVERY_SRV;v=0002/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "YY1_ESHIPJET_PLANT_CDS": {
+        "uri": "/sap/opu/odata/sap/YY1_ESHIPJET_PLANT_CDS/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/YY1_ESHIPJET_PLANT_CDS/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "YY1_ESHIPJET_MANIFEST_CDS": {
+        "uri": "/sap/opu/odata/sap/YY1_ESHIPJET_MANIFEST_CDS/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/YY1_ESHIPJET_MANIFEST_CDS/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "YY1_ESHIPJET_CARRIERS_CDS": {
+        "uri": "/sap/opu/odata/sap/YY1_ESHIPJET_CARRIERS_CDS/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/YY1_ESHIPJET_CARRIERS_CDS/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "YY1_ESHIPJET_CARRIER_SERV_CDS": {
+        "uri": "/sap/opu/odata/sap/YY1_ESHIPJET_CARRIER_SERV_CDS/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/YY1_ESHIPJET_CARRIER_SERV_CDS/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      },
+      "API_PRODUCT_SRV": {
+        "uri": "/sap/opu/odata/sap/API_PRODUCT_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/API_PRODUCT_SRV/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.140.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.zeshipjet.zeshipjet.i18n.i18n",
+          "supportedLocales": [
+            "",
+            "en"
+          ],
+          "fallbackLocale": "en"
+        }
+      },
+      "eshipjetModel": {
+        "type": "sap.ui.model.json.JSONModel",
+        "uri": "model/data.json"
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      },
+      "shipFromDataModel": {
+        "dataSource": "YY1_ESHIPJET_PLANT_CDS",
+        "preload": true,
+        "settings": {}
+      },
+      "manifestDataModel": {
+        "dataSource": "YY1_ESHIPJET_MANIFEST_CDS",
+        "preload": true,
+        "settings": {}
+      },
+      "carriersDataModel": {
+        "dataSource": "YY1_ESHIPJET_CARRIERS_CDS",
+        "preload": true,
+        "settings": {}
+      },
+      "carrierServicesDataModel": {
+        "dataSource": "YY1_ESHIPJET_CARRIER_SERV_CDS",
+        "preload": true,
+        "settings": {}
+      },
+      "APIProductSrvModel": {
+        "dataSource": "API_PRODUCT_SRV",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        },
+        {
+          "uri": "css/style3.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.zeshipjet.zeshipjet.view",
+        "async": true,
+        "viewPath": "com.zeshipjet.zeshipjet.view"
+      },
+      "routes": [
+        {
+          "name": "RouteEshipjet",
+          "pattern": ":?query:",
+          "target": [
+            "TargetEshipjet"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetEshipjet": {
+          "id": "Eshipjet",
+          "name": "Eshipjet"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "com.zeshipjet.zeshipjet.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  },
+  "sap.cloud": {
+    "public": true,
+    "service": "comzeshipjetzeshipjet"
+  }
+}

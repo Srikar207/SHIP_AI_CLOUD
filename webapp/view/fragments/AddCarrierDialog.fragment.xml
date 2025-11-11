@@ -1,0 +1,154 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:f="sap.f"
+	xmlns:fb="sap.ui.comp.filterbar"
+	xmlns:svm="sap.ui.comp.smartvariants"
+    xmlns:ui="sap.ui.table"
+	xmlns:u="sap.ui.unified"
+	xmlns:c="sap.ui.core" >
+    <Dialog
+        id="idAddCarrierDialog"
+        showHeader="false"
+        contentWidth="100%"
+        contentHeight="auto" >
+            <Toolbar >
+                <Title text="Add Carrier"></Title>
+                <ToolbarSpacer ></ToolbarSpacer>
+                    <Button icon="sap-icon://decline" press="AddCarrierCloseDialog" class="Decline_Btn ship-now-decline_btn btnInnerFocus" type="Transparent" ></Button>
+            </Toolbar>
+                <HBox height="4.5rem" width="100%" class="whiteBackground packScreenPadding" alignItems="Center" justifyContent="SpaceBetween" >
+                    <VBox >
+                        <Label text="Location ID / Location Name" required="true" />
+                        <ComboBox class="create-ship-req_input sapUiTinyMarginEnd" width="auto" items="{eshipjetModel>/LocationsData}" selectedKey="{eshipjetModel>/carrierCatelogLocationId}" selectionChange="" >
+                            <core:Item key="{eshipjetModel>Plant}" text="{eshipjetModel>Plant} - {eshipjetModel>PlantName}" />
+                        </ComboBox>
+                    </VBox>
+                    <VBox >
+                        <Label text="ERP Location ID" />
+                        <ComboBox class="create-ship-req_input sapUiTinyMarginEnd"  width="auto" items="{eshipjetModel>/LocationsData}" selectedKey="{eshipjetModel>/carrierCatalogErpLocationId}" >
+                            <core:Item key="{eshipjetModel>Plant}" text="{eshipjetModel>Plant}" />
+                        </ComboBox>
+                    </VBox>
+                    <VBox >
+                        <Label text="Carrier ID" />
+                            <Input value="{eshipjetModel>/carrierCatelogCarrierId}" class="create-ship-req_input sapUiTinyMarginEnd"  width="auto" />
+                    </VBox>
+                    <VBox >
+                        <Label text="ERP Carrier ID" />
+                            <Input value="{eshipjetModel>/carrierCatelogErpCarrierId}" class="create-ship-req_input sapUiTinyMarginEnd"  width="auto" />
+                    </VBox>
+                    <VBox >
+                        <Label text="Carrier Name" required="true" />
+                            <Input value="{eshipjetModel>/carrierCtlgCarrierName}" class="create-ship-req_input sapUiTinyMarginEnd"  width="auto" />
+                    </VBox>
+                    <VBox >
+                        <Label text="Carrier Type" />
+                        <ComboBox class="create-ship-req_input sapUiTinyMarginEnd" width="auto" selectedKey="{eshipjetModel>/carrierCatalogCarrierType}" >
+                            <core:Item key="FTL" text="FTL" />
+                            <core:Item key="Generic" text="Generic" />
+                            <core:Item key="LTL" text="LTL" />
+                            <core:Item key="Parcel" text="Parcel" />
+                            <core:Item key="TL" text="TL" />
+                            <core:Item key="Other" text="Other" />
+                        </ComboBox>
+                    </VBox>
+                    <VBox >
+                        <Label text="Carrier Coverage" />
+                        <ComboBox class="create-ship-req_input sapUiTinyMarginEnd"  width="auto" selectedKey="{eshipjetModel>/carrierCatalogCarrierCoverage}">
+                            <core:Item key="Domestic" text="Domestic" />
+                            <core:Item key="International" text="International" />
+                            <core:Item key="Both" text="Both" />
+                        </ComboBox>
+                    </VBox>
+                    <VBox >
+                        <Label text="Connection Type" />
+                        <ComboBox class="create-ship-req_input sapUiTinyMarginEnd" width="auto" selectedKey="{eshipjetModel>/carrierCatalogConnectionType}"  >
+                            <core:Item key="Manual" text="Manual" />
+                            <core:Item key="API" text="API" />
+                            <core:Item key="EDI" text="EDI" />
+                            <core:Item key="FTP" text="FTP" />
+                            <core:Item key="File" text="File" />
+                        </ComboBox>
+                    </VBox>
+                    <!-- <VBox >
+                        <Label text="Color Picker" class=" sapUiTinyMarginEnd"/>
+                        <Button press="onOpenColorPicker" class="create-ship-req_input sapUiTinyMarginEnd"/>
+                    </VBox> -->
+                    <VBox >
+                        <Label text="Status" />
+                            <Switch type="AcceptReject" state="{= ${eshipjetModel>/carrierCatalogStatus} === false || ${eshipjetModel>carrierCatalogStatus} ===  'false' ? false : true }" class="btnInnerFocus" >
+                            <layoutData>
+                                <FlexItemData growFactor="1" />
+                            </layoutData>
+                        </Switch>
+                    </VBox>
+                </HBox>
+                
+    <ScrollContainer
+        height="15rem"
+        width="100%"
+        vertical="true"
+        horizontal="false">
+        <Table inset="false"
+            class="carrierTableHeight"
+            items="{eshipjetModel>/carrierAccountsTableItems}" >
+            <columns>
+                <Column hAlign="Begin" >
+                    <Text text="Service Name" />
+                </Column>
+                <Column hAlign="Begin" >
+                    <Text text="ERP Service ID" />
+                </Column>
+                <Column hAlign="Begin" >
+                    <Text text="Service Code" />
+                </Column>
+                <Column hAlign="Begin" >
+                    <Text text="Service Coverage" />
+                </Column>
+                <Column hAlign="End" >
+                    <Text text="Status" />
+                </Column>
+                <Column hAlign="Center" >
+                    <HBox justifyContent="SpaceBetween" width="6rem" >
+                        <Text text="Actions" class="sapUiTinyMarginTop" />
+                        <Button icon="sap-icon://add" type="Transparent" press="onAddCarrierDialogPlusPress" ></Button>
+                    </HBox>
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem vAlign="Middle">
+                    <cells>
+                        <Input class="sapUiSmallMarginBottom create-ship-req_input" value="{eshipjetModel>SERV_DESC}" ></Input>
+                        <Input class="sapUiSmallMarginBottom create-ship-req_input" value="{eshipjetModel>SERV_CODE}" ></Input>
+                        <Input class="sapUiSmallMarginBottom create-ship-req_input" value="{eshipjetModel>CAR_SERV_CODE}" ></Input>
+                        <ComboBox class="sapUiSmallMarginBottom create-ship-req_input" selectedKey="{eshipjetModel>SERVICE_COVERAGE}">
+                            <core:Item key="Domestic" text="Domestic" />
+                            <core:Item key="International" text="International" />
+                            <core:Item key="Both" text="Both" />
+                        </ComboBox>
+                        <Switch type="AcceptReject" state="{eshipjetModel>IS_ACTIVE}">
+                            <layoutData>
+                                <FlexItemData growFactor="1" />
+                            </layoutData>
+                        </Switch>
+                        <Button icon="sap-icon://delete" press="onAddCrrierDialogDeleteIconPress" class="customDeleteButton" type="Transparent" ></Button>
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </ScrollContainer>
+
+        <footer >
+            <Toolbar >
+                <Button  text="Cancel" press="AddCarrierCloseDialog" visible="{eshipjetModel>/showCarrierCatalogSaveBtn}" class="customLogOutButton btnInnerFocus" type="Transparent" />
+                <ToolbarSpacer/>
+                <Button  text="Save" press="AddCarrierSavePress" visible="{eshipjetModel>/showCarrierCatalogSaveBtn}" class="addCarrierSaveBtnStyle btnInnerFocus" width="auto" />
+                <Button  text="Update" press="AddCarrierUpdatePress" visible="{eshipjetModel>/showCarrierCatalogUpdateBtn}" class="addCarrierSaveBtnStyle btnInnerFocus" width="auto" />
+            </Toolbar>
+        </footer>
+    </Dialog>
+</core:FragmentDefinition>

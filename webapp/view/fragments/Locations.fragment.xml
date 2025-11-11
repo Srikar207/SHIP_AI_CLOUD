@@ -1,0 +1,173 @@
+<core:FragmentDefinition	xmlns="sap.m"    xmlns:ui="sap.ui.table"  	xmlns:l="sap.ui.layout"	xmlns:f="sap.ui.layout.form"	xmlns:core="sap.ui.core">
+
+        <Toolbar width="auto" height="4rem" class="toolbarbottomborder fixedLayout ordersDarkThemeToolbar">
+			<Text text="Locations" class="toolBarHeader sapUiTinyMarginBegin whiteColor" ></Text>
+				<ToolbarSpacer />
+					<HBox>
+						<Button  text="Add Location"  press="onAddLocationPress" class="Master-toolbar__button" width="8rem" ></Button>
+						<!-- <Button type="Success" press="onADDLocImpPress" icon="sap-icon://navigation-down-arrow" class="Master-toolbar__button sapUiTinyMarginEnd" ></Button> -->
+                	</HBox>
+		</Toolbar>
+
+        <Toolbar height="25%" class="sapUiTinyMarginBottom whiteBackground " >
+			<HBox width="100%" >
+				<VBox class="sapUiTinyMargin" width="33%">
+					<Text text="1" class="NumberSizeTitle1"></Text>
+					<Text text="Total Locations" class="NumberSizeTitle2"></Text>
+					<Button class="totalProgress-request-button request-button" icon="false" width="100%"  ></Button>
+				</VBox>
+				<VBox class="sapUiTinyMargin" width="33%">
+					<Text text="2" class="NumberSizeTitle1"></Text>
+					<Text text="Active" class="NumberSizeTitle2"></Text>
+					<Button type="Critical" class="inTransit-request-button request-button" icon="false" width="100%" ></Button>
+				</VBox>
+				<VBox class="sapUiTinyMargin" width="33%">
+					<Text text="3" class="NumberSizeTitle1"></Text>
+					<Text text="Inactive" class="NumberSizeTitle2"></Text>
+					<Button class="InWhite-request-button request-button" type="Success" icon="false" width="100%" ></Button>
+				</VBox>
+			</HBox>
+		</Toolbar>
+
+	<VBox class="whiteBackground sapUiTinyMarginTop" >
+		<Toolbar class="sapUiTinyMarginTop sapUiSmallMarginBegin sapUiSmallMarginEnd" >
+			<Button icon="sap-icon://filter" press="onLocationsFilterPopoverPress" type="Transparent" class="ordersIcons" ></Button>
+			<ToolbarSpacer ></ToolbarSpacer>
+				<SearchField width="10rem" class="sapUiSmallMarginBottom forsearchhigh" liveChange="onSearchLocations" ></SearchField>
+				<Button icon="sap-icon://action" press="onLocationsExportToExcel" type="Transparent" class="ordersIcons" ></Button>
+				<Button icon="sap-icon://action-settings" press="openLocationsColNamesPopover" type="Transparent" class="ordersIcons" ></Button>
+			<customData>
+				<core:CustomData key="remember" value="true" />
+				<core:CustomData key="showClearButton" value="true" />
+				<core:CustomData key="confirmButtonText" value="Ok" />
+			</customData>
+		</Toolbar>
+		<!-- <ui:Table	
+			id="_IDLocationTable"
+			class="rowRightLine ordersTableRightBorder"
+			selectionMode="None"
+			visibleRowCount="10"
+			ariaLabelledBy="title">
+		</ui:Table> -->
+		<ui:Table	
+			id="_IDLocationTable"
+			class="rowRightLine ordersTableRightBorder"
+			selectionMode="None"
+			rows="{eshipjetModel>/LocationsData}"
+			visibleRowCount="13"
+			ariaLabelledBy="title">
+
+					<ui:columns>
+								<ui:Column visible="{eshipjetModel>/LocationTableColumns/0/visible}" >
+									<Label text="Location Name" />
+									<ui:template>
+										<Text text="{eshipjetModel>PlantName}" wrapping="false" />
+									</ui:template>
+								</ui:Column>
+								<ui:Column visible="{eshipjetModel>/LocationTableColumns/1/visible}" width="auto" >
+									<Label text="Contact Name" />
+									<ui:template>
+										<Text text="" wrapping="false" />
+									</ui:template>
+								</ui:Column>
+								<ui:Column visible="{eshipjetModel>/LocationTableColumns/2/visible}" >
+									<Label text="Phone No" />
+									<ui:template>
+										<Text text="" wrapping="false" />
+									</ui:template>
+								</ui:Column>
+								<ui:Column visible="{eshipjetModel>/LocationTableColumns/3/visible}" >
+									<Label text="Email" />
+									<ui:template>
+										<Text text="" wrapping="false" />
+									</ui:template>
+								</ui:Column>
+								<ui:Column visible="{eshipjetModel>/LocationTableColumns/4/visible}" >
+									<Label text="Address Line 1" />
+									<ui:template>
+										<Text text="{eshipjetModel>AddresseeName1}" wrapping="false" />
+									</ui:template>
+								</ui:Column>
+								<ui:Column visible="{eshipjetModel>/LocationTableColumns/5/visible}" >
+									<Label text="Address Line 2" />
+									<ui:template>
+										<Text text="{eshipjetModel>AddresseeName2}" wrapping="false" />
+									</ui:template>
+								</ui:Column>
+								<ui:Column visible="{eshipjetModel>/LocationTableColumns/6/visible}" >
+									<Label text="State Provience" />
+									<ui:template>
+										<Text text="{eshipjetModel>Region}" wrapping="false" />
+									</ui:template>
+								</ui:Column>
+								<ui:Column visible="{eshipjetModel>/LocationTableColumns/7/visible}" >
+									<Label text="Location City" />
+									<ui:template>
+										<Text text="{eshipjetModel>CityName}" wrapping="false" />
+									</ui:template>
+								</ui:Column>
+								<ui:Column visible="{eshipjetModel>/LocationTableColumns/8/visible}" >
+									<Label text="ZipCode" />
+									<ui:template>
+										<Text text="{eshipjetModel>PostalCode}" wrapping="false" />
+									</ui:template>
+								</ui:Column>
+								<ui:Column visible="{eshipjetModel>/LocationTableColumns/9/visible}" >
+									<Label text="Country" />
+									<ui:template>
+										<Text text="{eshipjetModel>Country}" wrapping="false" />
+									</ui:template>
+								</ui:Column>
+								<ui:Column visible="{eshipjetModel>/LocationTableColumns/10/visible}" >
+									<Label text="Weight Unit" />
+									<ui:template>
+										<Text text="" wrapping="false" />
+									</ui:template>
+								</ui:Column>
+								<ui:Column visible="{eshipjetModel>/LocationTableColumns/11/visible}" >
+									<Label text="Currency" />
+									<ui:template>
+										<Text text="" wrapping="false" />
+									</ui:template>
+								</ui:Column>
+								<ui:Column visible="{eshipjetModel>/LocationTableColumns/12/visible}" >
+									<Label text="Dimension Unit" />
+									<ui:template>
+										<Text text="" wrapping="false" />
+									</ui:template>
+								</ui:Column>
+								<ui:Column visible="{eshipjetModel>/LocationTableColumns/13/visible}" >
+									<Label text="Status" />
+									<ui:template>
+										<Switch
+											type="AcceptReject"
+											state="{= ${eshipjetModel>Is_Active} === true || ${eshipjetModel>Is_Active} === 'true' }"
+											class="btnInnerFocus">
+											<layoutData>
+												<FlexItemData growFactor="1" />
+											</layoutData>
+										</Switch>
+									</ui:template>
+								</ui:Column>
+								<ui:Column visible="true" >
+									<Label text="Actions" />
+									<ui:template>
+										<HBox >
+											<Button text="Edit" press="" type="Transparent" ></Button>
+											<Button icon="sap-icon://megamenu" type="Transparent" ></Button>
+										</HBox>
+									</ui:template>
+								</ui:Column>
+							</ui:columns>
+		</ui:Table>
+    </VBox>
+
+	<Toolbar class="whiteBackground sapUiTinyMarginTop ordersTableFooter">
+		<ToolbarSpacer/>
+			<Button  text="First"     type="Transparent"/>
+			<Button  text="Previous"  type="Transparent"/>
+			<Text    text="1-0 of 0" />
+			<Button  text="Next"       type="Transparent"/>
+			<Button  text="Last"       type="Transparent"/>
+	</Toolbar>
+</core:FragmentDefinition>

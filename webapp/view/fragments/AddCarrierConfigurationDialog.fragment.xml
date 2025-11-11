@@ -1,0 +1,208 @@
+<core:FragmentDefinition
+     xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.f"
+    xmlns:fb="sap.ui.comp.filterbar"
+    xmlns:svm="sap.ui.comp.smartvariants"
+    xmlns:ui="sap.ui.table"
+    xmlns:u="sap.ui.unified"
+    xmlns:c="sap.ui.core" >
+    <Dialog
+        id="idAddCarrierConfigurationDialog"
+        showHeader="false"
+        contentWidth="100%"
+        contentHeight="80%"
+        class="myCustomDialog" >
+            <customHeader>
+                <Toolbar>
+                    <Title text="Add Carrier Configuration" />
+                    <ToolbarSpacer />
+                    <Button
+                        icon="sap-icon://decline"
+                        press=" AddCarrierConfigurationCloseDialog"
+                        class="Decline_Btn ship-now-decline_btn btnInnerFocus"
+                        type="Transparent"
+                    />
+                </Toolbar>
+            </customHeader>
+    <IconTabBar
+        expanded="true"
+        expandable="false"
+        enableTabReordering="true"
+        class="shipNow-IconTabBar-Width" >
+            <items>
+                <!-- Carrier Info Tab -->
+                <IconTabFilter
+                    key="carrier"
+                    text="Carrier Info">
+                    <form:SimpleForm
+                        editable="true" 
+                        layout="ColumnLayout" 
+                        columnsM="2" 
+                        columnsL="3" 
+                        columnsXL="6" >
+                        <form:content>
+                                <Label text="Location ID / Location Name" />
+                                <ComboBox selectionChange="onCarrierActLocationChange" items="{eshipjetModel>/LocationsData}" selectedKey="{eshipjetModel>/carrierAccountsLocationId}" class="create-ship-req_input sapUiLargeMarginEnd sameFieldWidth" >
+                                    <core:Item key="{eshipjetModel>Plant}" text="{eshipjetModel>Plant} - {eshipjetModel>PlantName}" />
+                                </ComboBox>
+                                <Label text="User ID" />
+                                <Input value="{eshipjetModel>/carrierAccountsUserId}"  class="create-ship-req_input sapUiLargeMarginEnd sameFieldWidth" ></Input>
+                                <Label text="Carrier Name" />
+                                <Input value="{eshipjetModel>/carrierAccountsCarrierName}" editable="{eshipjetModel>/plantIsSelected}" showValueHelp="true" valueHelpRequest="showValueHelpForCarrier" class="create-ship-req_input sapUiLargeMarginEnd sameFieldWidth" ></Input>
+                                <Label text="Password" />
+                                <Input value="{eshipjetModel>/carrierAccountsPassword}" class="create-ship-req_input sapUiLargeMarginEnd sameFieldWidth"  />
+                                <Label text="Carrier Type" />
+                                <ComboBox class="create-ship-req_input sapUiLargeMarginEnd sameFieldWidth"   selectedKey="{eshipjetModel>/carrierAccountsCarrierType}">
+                                    <core:Item key="FTL" text="FTL" />
+                                    <core:Item key="Generic" text="Generic" />
+                                    <core:Item key="LTL" text="LTL" />
+                                    <core:Item key="Parcel" text="Parcel" />
+                                    <core:Item key="TL" text="TL" />
+                                    <core:Item key="Other" text="Other" />
+                                </ComboBox>
+                                <Label text="Access Key" />
+                                <Input value="{eshipjetModel>/carrierAccountsAccessKey}" enabled="{}" class="create-ship-req_input sapUiLargeMarginEnd sameFieldWidth"  />
+                                <Label text="Ship From Country" />
+                                <ComboBox class="create-ship-req_input sapUiLargeMarginEnd sameFieldWidth" items="{eshipjetModel>/LocationsData}"  selectedKey="{eshipjetModel>/carrierAccountsShipFromCountryName}">
+                                    <core:Item key="{eshipjetModel>Country}" text="{eshipjetModel>Country}" />
+                                </ComboBox>
+                                <Label text="Meter ID" />
+                                <Input value="{eshipjetModel>/carrierAccountsMeterId}" enabled="{}" class="create-ship-req_input sapUiLargeMarginEnd sameFieldWidth"  />
+                                <Label text="Ship To Country" />
+                                <ComboBox class="create-ship-req_input sapUiLargeMarginEnd sameFieldWidth" items="{eshipjetModel>/LocationsData}"  selectedKey="{eshipjetModel>/carrierAccountsShipToCountryName}">
+                                    <core:Item key="{eshipjetModel>Country}" text="{eshipjetModel>Country}" />
+                                </ComboBox>
+                                <Label text="Hub ID" />
+                                <Input value="{eshipjetModel>/carrierAccountsHubId}" enabled="{}" class="create-ship-req_input sapUiLargeMarginEnd sameFieldWidth"  />
+                                <Label text="Account Number" />
+                                <Input value="{eshipjetModel>/carrierAccountsAccountNumber}"  class="create-ship-req_input sapUiLargeMarginEnd sameFieldWidth" ></Input>
+                                <Label text="Connection Type" />
+                                <ComboBox class="create-ship-req_input sapUiLargeMarginEnd sameFieldWidth"  selectedKey="{eshipjetModel>/carrierAccountsConnectionType}"  >
+                                    <core:Item key="API" text="API" />
+                                    <core:Item key="EDI" text="EDI" />
+                                    <core:Item key="FTP" text="FTP" />
+                                    <core:Item key="File" text="File" />
+                                </ComboBox>
+                        </form:content>
+                    </form:SimpleForm>
+                    
+                    <ScrollContainer
+                        height="32rem"
+                        width="auto"
+                        vertical="true"
+                        horizontal="false">
+                        <Table inset="false"
+                            class="carrierTableHeight"
+                            id="serviceTable"
+                            items="{eshipjetModel>/carrierAccountsTableItems}" >
+                            <columns>
+                                <Column>
+                                    <Text text="Service Name" />
+                                </Column>
+                                <Column>
+                                    <Text text="ERP Service ID" />
+                                </Column>
+                                <Column>
+                                    <Text text="Service Code" />
+                                </Column>
+                                <Column>
+                                    <Text text="Service Coverage" />
+                                </Column>
+                                <Column>
+                                    <Text text="Status" />
+                                </Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem type="Inactive">
+                                    <cells>
+                                        <Input value="{eshipjetModel>SERV_DESC}" editable="false" class="create-ship-req_input" />
+                                        <Input value="{eshipjetModel>SERV_CODE}" editable="true" class="create-ship-req_input" />
+                                        <Input value="{eshipjetModel>CAR_SERV_CODE}" editable="false" class="create-ship-req_input" />
+                                        <ComboBox class="create-ship-req_input" editable="false" selectedKey="{eshipjetModel>SERVICE_COVERAGE}" >
+                                            <core:Item key="Domestic" text="Domestic" />
+                                            <core:Item key="International" text="International" />
+                                            <core:Item key="Both" text="Both" />
+                                        </ComboBox>
+                                        <Switch state="{eshipjetModel>IS_ACTIVE}" enabled="false" class="btnInnerFocus" />
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+                    </ScrollContainer>
+
+                </IconTabFilter>
+
+                <!-- Additional Info Tab -->
+                <IconTabFilter
+                    key="additional"
+                    text="Additional Info" >
+
+                     <form:SimpleForm
+                       editable="true" 
+                       layout="ColumnLayout" 
+                       columnsM="2" 
+                       columnsL="3" 
+                       columnsXL="6" >
+                        <form:content>
+                            <Label text="Label Type" />
+                            <ComboBox selectedKey="{eshipjetModel>/carrierAcntsLabelType}" class="create-ship-req_input sameFieldWidth" >
+                                <core:Item key="ZPLII" text="ZPLII" />
+                                <core:Item key="EPL2" text="EPL2" />
+                                <core:Item key="PDF" text="PDF" />
+                                <core:Item key="PNG" text="PNG" />
+                            </ComboBox>
+
+                            <Label text="POD URL" />
+                            <Input value="{eshipjetModel>/carrierAcntsPodUrl}" class="create-ship-req_input sameFieldWidth" ></Input>
+
+                            <Label text="Rate URL" />
+                            <Input value="{eshipjetModel>/carrierAcntsRateUrl}" class="create-ship-req_input sameFieldWidth" ></Input>
+
+                            <Label text="" />
+                             <CheckBox text="Rate Quote" selected="{eshipjetModel>/carrierAcntsRateQuote}" class="sapUiSmallMarginTop removeCheckboxOutline sameFieldWidth"/>
+                            
+                            
+                            <Label text="Ship URL" />
+                            <Input value="{eshipjetModel>/carrierAcntsShipUrl}" class="create-ship-req_input sameFieldWidth" ></Input>
+
+                            <Label text="" />
+                             <CheckBox text="Freight Quote" selected="{eshipjetModel>/carrierAcntsFreightQuote}" class="sapUiSmallMarginTop removeCheckboxOutline sameFieldWidth" />
+
+                            <Label text="Track URL" />
+                            <Input value="{eshipjetModel>/carrierAcntsTrackUrl}" class="create-ship-req_input sameFieldWidth" ></Input>
+
+                            <Label text="" />
+                             <CheckBox text="End of Day" selected="{eshipjetModel>/carrierAcntsEndOfDay}" class="sapUiSmallMarginTop removeCheckboxOutline sameFieldWidth"/>
+
+                            <Label text="Void URL" />
+                            <Input value="{eshipjetModel>/carrierAcntsVoidUrl}" class="create-ship-req_input sameFieldWidth" ></Input>
+                           
+                             <Label text="" />
+                             <CheckBox text="Manual Rates" selected="{eshipjetModel>/carrierAcntsManualRates}" class="sapUiSmallMarginTop removeCheckboxOutline sameFieldWidth"/>
+                           
+                            
+                            <Label text="Token URL" />
+                            <Input value="{eshipjetModel>/carrierAcntsTokenUrl}" class="create-ship-req_input sameFieldWidth" ></Input>
+                           <Label text="" />
+                            <CheckBox text="Automate Pro Number" selected="{eshipjetModel>/carrierAcntsAutomaticProNum}" class="sapUiSmallMarginTop removeCheckboxOutline sameFieldWidth"/>
+                        </form:content>
+                    </form:SimpleForm>
+                </IconTabFilter>
+            </items>
+        </IconTabBar>
+
+        <footer>
+            <Toolbar>
+                <Button text="Cancel" press="AddCarrierConfigurationCloseDialog" class="customLogOutButton btnInnerFocus" />
+                 <ToolbarSpacer />
+                <Button text="Address" type="Emphasized" press="onAddressCarrierConfig" visible="{eshipjetModel>/showCarrierConfigSaveBtn}" class="addCarrierSaveBtnStyle btnInnerFocus" />
+                <Button text="Save" press="AddCarrierConfigurationSavePress" visible="{eshipjetModel>/showCarrierConfigSaveBtn}" class="addCarrierSaveBtnStyle btnInnerFocus" />
+                <Button text="Update" press="AddCarrierConfigurationUpdatePress" visible="{eshipjetModel>/showCarrierConfigUpdateBtn}" class="addCarrierSaveBtnStyle btnInnerFocus" ></Button>
+            </Toolbar>
+        </footer>
+    </Dialog>
+</core:FragmentDefinition>
