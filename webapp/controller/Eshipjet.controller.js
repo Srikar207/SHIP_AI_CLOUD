@@ -4672,7 +4672,6 @@ sap.ui.define([
 
         HUDialogPress: function () {
             var oView = this.getView();
-
             if (!this.byId("_IDGenHULabelDialog")) {
                 Fragment.load({
                     id: oView.getId(),
